@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Throttle Scroll Example</title>
+  <style>
+    body {
+      height: 3000px; /* creates scroll */
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Scroll down the page</h2>
+  <p>Open the console to see throttled scroll logs.</p>
+
+  <script>
+    // Throttle function
+    function throttle(fn, delay) {
+      let lastCall = 0;
+
+      return function (...args) {
+        const now = Date.now();
+
+        if (now - lastCall >= delay) {
+          lastCall = now;
+          fn.apply(this, args);
+        }
+      };
+    }
+
+    // Scroll handler
+    function onScroll() {
+      console.log("Scroll event triggered at:", new Date().toLocaleTimeString());
+    }
+
+    // Create throttled version
+    const throttledScroll = throttle(onScroll, 1000);
+
+    // Attach event listener
+    window.addEventListener("scroll", throttledScroll);
+
+
+
+  
+  </script>
+
+</body>
+</html>
